@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Авиабилеты из Казахстана во Францию — Paris · Lyon · Marseille</title>
+  <style>
+    :root{--accent:#0b6ef6;--card:#ffffff;--bg:#f4f7fb}
+    *{box-sizing:border-box}
+    body{font-family:Inter,Segoe UI,Roboto,Arial;line-height:1.45;margin:0;background:var(--bg);color:#111}
+    header{background:linear-gradient(90deg,#ffffffcc, #f0f6ff);padding:20px 16px;border-bottom:1px solid #e6eefc}
+    .wrap{max-width:1000px;margin:18px auto;padding:0 16px}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{width:48px;height:48px;border-radius:10px;background:var(--accent);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700}
+    h1{font-size:20px;margin:0}
+    p.lead{margin:6px 0 0;color:#334;opacity:.85}
+
+    .search{display:flex;gap:8px;margin-top:14px}
+    .search input, .search select, .search button{padding:10px 12px;border-radius:8px;border:1px solid #d7e6ff;background:#fff}
+    .search button{background:var(--accent);color:#fff;border:none;cursor:pointer}
+
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}
+    .card{background:var(--card);border-radius:12px;overflow:hidden;box-shadow:0 6px 18px rgba(20,40,80,.06);display:flex;flex-direction:column}
+    .card img{width:100%;height:160px;object-fit:cover;display:block}
+    .card .body{padding:12px;flex:1;display:flex;flex-direction:column}
+    .city{font-weight:700;margin:0}
+    .desc{font-size:14px;margin:8px 0 12px;color:#445;flex:1}
+    .price-row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+    .price{font-weight:800;color:var(--accent)}
+    .btn-buy{padding:8px 10px;border-radius:8px;border:none;background:var(--accent);color:#fff;cursor:pointer}
+
+    footer{padding:18px 0;color:#556;text-align:center;font-size:13px;margin-top:28px}
+
+    /* responsive */
+    @media (max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}
+    @media (max-width:600px){.grid{grid-template-columns:1fr}.search{flex-direction:column}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="brand">
+        <div class="logo">KZ</div>
+        <div>
+          <h1>Авиабилеты — Казахстан → Франция</h1>
+          <p class="lead">Подбор рейсов, краткая информация о городах и фото. Выберите направление и дату.</p>
+        </div>
+      </div>
+
+      <form class="search" onsubmit="event.preventDefault(); findOffers()">
+        <select id="from">
+          <option value="NQZ">Нур-Султан (NQZ)</option>
+          <option value="ALA">Алматы (ALA)</option>
+          <option value="SCO">Шымкент (SCO)</option>
+        </select>
+        <select id="to">
+          <option value="PAR">Париж (PAR)</option>
+          <option value="LYO">Лион (LYO)</option>
+          <option value="MRS">Марсель (MRS)</option>
+        </select>
+        <input type="date" id="date">
+        <button class="btn-buy">Найти билеты</button>
+      </form>
+
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section>
+      <h2 style="margin:8px 0 10px">Популярные направления</h2>
+      <div class="grid">
+        <!-- Paris -->
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1491553895911-0055eca6402d?auto=format&fit=crop&w=1200&q=60" alt="Эйфелева башня, Париж">
+          <div class="body">
+            <h3 class="city">Париж</h3>
+            <p class="desc">Столица Франции — город искусств, музеев и архитектурных достопримечательностей. Обязательны: Эйфелева башня, Лувр, Монмартр и прогулки по Сене.</p>
+            <div class="price-row">
+              <div class="price">от 280 000 KZT</div>
+              <button class="btn-buy" onclick="book('Париж')">Купить</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Lyon -->
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1508057198894-247b23fe5ade?auto=format&fit=crop&w=1200&q=60" alt="Река в Лионе">
+          <div class="body">
+            <h3 class="city">Лион</h3>
+            <p class="desc">Гастрономическая столица Франции, известная своими традиционными бистро, римскими руинами и старым кварталом Vieux Lyon.</p>
+            <div class="price-row">
+              <div class="price">от 300 000 KZT</div>
+              <button class="btn-buy" onclick="book('Лион')">Купить</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Marseille -->
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1501973801540-537f08ccae7b?auto=format&fit=crop&w=1200&q=60" alt="Вю Порт, Марсель">
+          <div class="body">
+            <h3 class="city">Марсель</h3>
+            <p class="desc">Крупный порт на Лазурном берегу с тёплым климатом, морскими пейзажами и атмосферой Прованса. Рекомендуется для пляжного отдыха и морской кухни.</p>
+            <div class="price-row">
+              <div class="price">от 320 000 KZT</div>
+              <button class="btn-buy" onclick="book('Марсель')">Купить</button>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <section style="margin-top:22px">
+      <h2 style="margin-bottom:10px">Быстрое бронирование</h2>
+      <form id="checkout" style="background:#fff;padding:14px;border-radius:12px;box-shadow:0 8px 20px rgba(20,40,80,.05);max-width:640px">
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <input id="name" placeholder="ФИО" style="flex:1;padding:10px;border:1px solid #e6eefc;border-radius:8px">
+          <input id="email" placeholder="Email" style="flex:1;padding:10px;border:1px solid #e6eefc;border-radius:8px">
+        </div>
+        <div style="margin-top:10px;display:flex;gap:8px">
+          <select id="citySelect" style="padding:10px;border-radius:8px;border:1px solid #e6eefc">
+            <option>Париж</option>
+            <option>Лион</option>
+            <option>Марсель</option>
+          </select>
+          <input id="passengers" type="number" min="1" value="1" style="width:110px;padding:10px;border-radius:8px;border:1px solid #e6eefc">
+          <button class="btn-buy" style="margin-left:auto" onclick="confirmBooking(event)">Забронировать</button>
+        </div>
+      </form>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <small>Этот макет — демонстрационный HTML (статический). Для реального поиска билетов нужно подключение к API авиакомпаний и платёжному шлюзу.</small>
+    </div>
+  </footer>
+
+  <script>
+    function findOffers(){
+      const from = document.getElementById('from').value;
+      const to = document.getElementById('to').value;
+      const date = document.getElementById('date').value || 'по ближайшей дате';
+      alert('Ищем рейсы: ' + from + ' → ' + to + ' — ' + date + '\n(это демонстрация; здесь нет реального поиска)');
+    }
+
+    function book(city){
+      document.getElementById('citySelect').value = city;
+      window.scrollTo({top: document.getElementById('checkout').offsetTop - 20, behavior: 'smooth'});
+    }
+
+    function confirmBooking(e){
+      e.preventDefault();
+      const name = document.getElementById('name').value || 'Пассажир';
+      const city = document.getElementById('citySelect').value;
+      const pax = document.getElementById('passengers').value;
+      alert('Спасибо, ' + name + '!\nВы забронировали ' + pax + ' билет(а) в ' + city + '.\nЭто пример: интеграция с оплатой и билетом требует серверной части.');
+    }
+  </script>
+</body>
+</html>
